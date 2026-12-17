@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Subrith's Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+header {
+    background: #171738;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #00e5ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: #00e5ff;
+}
+
+.hero {
+    height: 500px;
+    background: linear-gradient(135deg, #141e60, #7b2ff7);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero h2 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #00e5ff;
+    color: #171738;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #171738;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    width: 250px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #0002;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card h3 {
+    color: #7b2ff7;
+    margin-bottom: 15px;
+}
+
+.contact {
+    background: #e6e6ff;
+}
+
+footer {
+    background: #171738;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 13px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SUBRITH</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h2>WELCOME TO MY WEBSITE</h2>
+
+    <p>Explore My Creative World!</p>
+
+    <button onclick="welcome()">
+        Get Started
+    </button>
+</div>
+
+<section id="about">
+    <h2>About Me</h2>
+
+    <p>
+        Hello! I am Subrith.
+        Welcome to my personal website.
+        I love technology, creativity and web development.
+    </p>
+</section>
+
+<section id="services">
+    <h2>My Services</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Web Design</h3>
+            <p>Creating beautiful and modern websites.</p>
+        </div>
+
+        <div class="card">
+            <h3>Programming</h3>
+            <p>Learning HTML, CSS and JavaScript.</p>
+        </div>
+
+        <div class="card">
+            <h3>Creative Ideas</h3>
+            <p>Building new and creative projects.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Me</h2>
+
+    <p>Thank you for visiting my website!</p>
+
+    <br>
+
+    <button onclick="contactMe()">
+        Say Hello
+    </button>
+</section>
+
+<footer>
+    <p>© 2026 Subrith | All Rights Reserved</p>
+</footer>
+
+<script>
+function welcome() {
+    alert("Welcome to Subrith's Website!");
+}
+
+function contactMe() {
+    alert("Thank you for contacting me!");
+}
+</script>
+
+</body>
+</html>
