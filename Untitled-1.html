@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefly AI - Text Summarizer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eef2ff;
+    min-height: 100vh;
+    padding: 35px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #4f46e5;
+    font-size: 36px;
+}
+
+header p {
+    color: #666;
+    margin-top: 10px;
+}
+
+.main-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+.panel h2 {
+    color: #3730a3;
+    margin-bottom: 18px;
+}
+
+textarea, #summaryOutput {
+    width: 100%;
+    height: 320px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+textarea {
+    resize: vertical;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #4f46e5;
+}
+
+#summaryOutput {
+    background: #f5f6ff;
+    color: #333;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+button {
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.summarize-btn {
+    width: 100%;
+    margin-top: 15px;
+    background: #4f46e5;
+    color: white;
+}
+
+.summarize-btn:hover {
+    background: #3730a3;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.copy-btn {
+    flex: 1;
+    background: #16a34a;
+    color: white;
+}
+
+.clear-btn {
+    flex: 1;
+    background: #e5e7eb;
+    color: #333;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    color: #666;
+    font-size: 13px;
+}
+
+#message {
+    text-align: center;
+    color: #dc2626;
+    margin-top: 15px;
+}
+
+@media(max-width:700px) {
+    .main-box {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Briefly AI</h1>
+    <p>AI Text Summarization System</p>
+</header>
+
+<div class="main-box">
+
+    <div class="panel">
+        <h2>Original Text</h2>
+
+        <textarea id="inputText"
+        placeholder="Enter your long paragraph here..."></textarea>
+
+        <div class="info">
+            <span>Original Content</span>
+            <span id="originalCount">0 words</span>
+        </div>
+
+        <button class="summarize-btn" onclick="summarizeText()">
+            Summarize Text
+        </button>
+
+        <button class="clear-btn" onclick="clearText()"
+        style="width:100%; margin-top:10px;">
+            Clear Text
+        </button>
+    </div>
+
+    <div class="panel">
+        <h2>Summarized Text</h2>
+
+        <div id="summaryOutput">
+            Your summary will appear here...
+        </div>
+
+        <div class="info">
+            <span>Summary Result</span>
+            <span id="summaryCount">0 words</span>
+        </div>
+
+        <button class="copy-btn" onclick="copySummary()"
+        style="width:100%; margin-top:15px;">
+            Copy Summary
+        </button>
+    </div>
+
+</div>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+const input = document.getElementById("inputText");
+
+input.addEventListener("input", function() {
+    let words = input.value.trim().split(/\s+/);
+    document.getElementById("originalCount").innerText =
+        input.value.trim() ? words.length + " words" : "0 words";
+});
+
+function summarizeText() {
+
+    let text = input.value;
+    let output = document.getElementById("summaryOutput");
+    let message = document.getElementById("message");
+
+    if (text.trim() === "") {
+        message.innerText = "Please enter some text!";
+        output.innerText = "Your summary will appear here...";
+        document.getElementById("summaryCount").innerText = "0 words";
+        return;
+    }
+
+    message.innerText = "";
+
+    let sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+
+    let words = text.toLowerCase().match(/\b[a-z]{3,}\b/g) || [];
+
+    let stopWords = [
+        "the", "and", "for", "that", "with",
+        "this", "from", "are", "was", "were",
+        "you", "your", "have", "has", "had",
+        "but", "not", "they", "their", "then",
+        "when", "what", "who", "which", "will"
+    ];
+
+    let frequency = {};
+
+    words.forEach(word => {
+        if (!stopWords.includes(word)) {
+            frequency[word] = (frequency[word] || 0) + 1;
+        }
+    });
+
+    let scored = sentences.map((sentence, index) => {
+
+        let sentenceWords =
+            sentence.toLowerCase().match(/\b[a-z]{3,}\b/g) || [];
+
+        let score = 0;
+
+        sentenceWords.forEach(word => {
+            if (!stopWords.includes(word)) {
+                score += frequency[word] || 0;
+            }
+        });
+
+        return {
+            sentence: sentence.trim(),
+            score: score,
+            index: index
+        };
+    });
+
+    let count = Math.max(1, Math.ceil(sentences.length * 0.3));
+
+    let summary = scored
+        .sort((a, b) => b.score - a.score)
+        .slice(0, count)
+        .sort((a, b) => a.index - b.index)
+        .map(item => item.sentence)
+        .join(" ");
+
+    output.innerText = summary;
+
+    let summaryWords = summary.trim().split(/\s+/);
+
+    document.getElementById("summaryCount").innerText =
+        summary.trim() ? summaryWords.length + " words" : "0 words";
+}
+
+function copySummary() {
+
+    let summary = document.getElementById("summaryOutput").innerText;
+
+    if (summary === "Your summary will appear here...") {
+        document.getElementById("message").innerText =
+            "Please generate a summary first!";
+        return;
+    }
+
+    navigator.clipboard.writeText(summary).then(() => {
+        document.getElementById("message").style.color = "#16a34a";
+        document.getElementById("message").innerText =
+            "Summary copied successfully!";
+    });
+}
+
+function clearText() {
+
+    input.value = "";
+    document.getElementById("summaryOutput").innerText =
+        "Your summary will appear here...";
+
+    document.getElementById("originalCount").innerText = "0 words";
+    document.getElementById("summaryCount").innerText = "0 words";
+
+    document.getElementById("message").innerText = "";
+    document.getElementById("message").style.color = "#dc2626";
+}
+
+</script>
+
+</body>
+</html>
